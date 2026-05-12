@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Company | Jatin Dongre / CuberTech</title>
+    <meta name="description"
+        content="CuberTech is a high-end digital agency specializing in UI/UX design and full-stack development.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+    <style>
+        @charset "UTF-8";
+
+        @font-face {
+            font-family: "Suisse Intl";
+            src: url(../assets/fonts/suisseintl/suisseintl-light.woff2) format("woff2"), url(../assets/fonts/suisseintl/suisseintl-light.woff2) format("woff");
+            font-weight: 300;
+            font-style: normal;
+            font-display: swap
+        }
+
+        @font-face {
+            font-family: "Suisse Intl";
+            src: url(../assets/fonts/suisseintl/suisseintl-regular.woff2) format("woff2"), url(../assets/fonts/suisseintl/suisseintl-regular.woff2) format("woff");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap
+        }
+
+        @font-face {
+            font-family: "Suisse Intl";
+            src: url(../assets/fonts/suisseintl/suisseintl-medium.woff2) format("woff2"), url(../assets/fonts/suisseintl/suisseintl-medium.woff2) format("woff");
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap
+        }
+
+        @font-face {
+            font-family: "Suisse Intl";
+            src: url(../assets/fonts/suisseintl/suisseintl-semibold.woff2) format("woff2"), url(../assets/fonts/suisseintl/suisseintl-semibold.woff2) format("woff");
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap
+        }
+
+        @font-face {
+            font-family: "Suisse Intl";
+            src: url(../assets/fonts/suisseintl/suisseintl-bold.woff2) format("woff2"), url(../assets/fonts/suisseintl/suisseintl-bold.woff2) format("woff");
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap
+        }
+
+        html {
+            scrollbar-width: thin;
+            font-family: "Suisse Intl", sans-serif;
+            font-size: 2.6666666667vw;
+            line-height: 1.15;
+            text-align: left;
+            -webkit-text-size-adjust: 100%;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale
+        }
+
+        @media (min-width:768px) {
+            html {
+                font-size: .625vw
+            }
+        }
+
+        @media (min-width:1600px) {
+            html {
+                font-size: 10px
+            }
+        }
+
+        body {
+            margin: 0;
+            color: #000;
+            background: #fff;
+            -webkit-tap-highlight-color: transparent;
+            font-size: 1.4rem
+        }
+
+        .cb-container {
+            padding: 0 2rem
+        }
+
+        @media (min-width:768px) {
+            .cb-container {
+                max-width: 1600px;
+                margin: 0 auto;
+                padding: 0 12rem
+            }
+        }
+
+        .cb-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            height: 8rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px)
+        }
+
+        .cb-navbar-container {
+            height: 100%
+        }
+
+        .cb-navbar-grid {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%
+        }
+
+        .cb-navbar-logo {
+            font-weight: bold;
+            font-size: 24px;
+            text-decoration: none;
+            color: #000
+        }
+
+        .cb-navbar-navs {
+            display: flex;
+            gap: 2rem
+        }
+
+        .cb-navbar-nav-toggle {
+            text-decoration: none;
+            color: #000;
+            font-size: 1.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em
+        }
+
+        .cb-tophead {
+            padding: 12rem 0 6rem 0;
+            position: relative;
+            overflow: hidden
+        }
+
+        .cb-tophead-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1
+        }
+
+        .cb-tophead-video video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6
+        }
+
+        .cb-tophead-title {
+            font-size: 4.5rem;
+            font-weight: 500;
+            text-align: center;
+            margin-bottom: 2rem
+        }
+
+        @media (min-width:768px) {
+            .cb-tophead-title {
+                font-size: 9rem
+            }
+        }
+
+        .cb-tophead-text {
+            max-width: 80rem;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 2rem;
+            line-height: 1.4
+        }
+
+        .cb-summary {
+            padding: 8rem 0
+        }
+
+        .cb-summary-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem
+        }
+
+        @media (min-width:768px) {
+            .cb-summary-grid {
+                grid-template-columns: 1fr 1fr;
+                align-items: center
+            }
+        }
+
+        .cb-summary-figure video {
+            width: 100%;
+            border-radius: 2rem
+        }
+
+        .cb-summary-brief {
+            font-size: 2.4rem;
+            line-height: 1.4
+        }
+
+        .cb-footer {
+            padding: 8rem 0;
+            background: #000;
+            color: #fff
+        }
+
+        .cb-footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem
+        }
+
+        @media (min-width:768px) {
+            .cb-footer-grid {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="cb-navbar">
+        <div class="cb-navbar-container cb-container">
+            <div class="cb-navbar-grid">
+                <div class="cb-navbar-grid-col"><a class="cb-navbar-logo" href="../index.html">CuberTech</a></div>
+                <div class="cb-navbar-grid-col">
+                    <nav class="cb-navbar-navs"><a class="cb-navbar-nav-toggle" href="../services/">Services</a><a
+                            class="cb-navbar-nav-toggle" href="../projects/">Projects</a><a class="cb-navbar-nav-toggle"
+                            href="../about/">Company</a><a class="cb-navbar-nav-toggle" href="../blog/">Blog</a><a
+                            class="cb-navbar-nav-toggle" href="../contacts/">Contacts</a></nav>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main id="view-main">
+        <section class="cb-tophead">
+            <div class="cb-tophead-video"><video preload="auto" autoplay playsinline loop muted>
+                    <source src="../assets/showreel/2.mp4" type="video/mp4">
+                </video></div>
+            <div class="cb-container">
+                <div class="cb-tophead-title">
+                    <h1>We are CuberTech</h1>
+                </div>
+                <div class="cb-tophead-text">
+                    <p>A boutique digital studio dedicated to pushing the boundaries of web interaction and design
+                        excellence.</p>
+                </div>
+            </div>
+        </section>
+        <section class="cb-summary">
+            <div class="cb-container">
+                <div class="cb-summary-grid">
+                    <div class="cb-summary-grid-col">
+                        <div class="cb-summary-figure"><video preload="auto" autoplay playsinline loop muted>
+                                <source src="../assets/showreel/short.mp4" type="video/mp4">
+                            </video></div>
+                    </div>
+                    <div class="cb-summary-grid-col">
+                        <div class="cb-summary-brief">
+                            <h2>Our Philosophy</h2>
+                            <p>We don't just build websites; we create digital experiences. Every pixel, every
+                                animation, and every line of code is meticulously crafted to leave a lasting impression.
+                            </p>
+                            <p>Founded by Jatin Dongre, CuberTech is a testament to the power of clean design and
+                                seamless performance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <footer class="cb-footer">
+            <div class="cb-container">
+                <div class="cb-footer-grid">
+                    <div>
+                        <h3>Get in Touch</h3>
+                        <p>jatindongre@example.com</p>
+                    </div>
+                    <div>
+                        <h3>Office</h3>
+                        <p>Based in India<br>Available Worldwide</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+    <script src="../assets/js/bundle.js" async></script>
+<script src="/assets/js/asset-fallback.js"></script></body>
+
+</html>
