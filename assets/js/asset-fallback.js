@@ -8,8 +8,13 @@
     if (/^https?:\/\//i.test(value)) return null;
     if (value.startsWith("//")) return `https:${value}`;
 
-    const clean = value.startsWith("/") ? value : `/${value.replace(/^\.?\//, "")}`;
-    return `${REMOTE_ORIGIN}${clean}`;
+    try {
+      const base = new URL(window.location.pathname, REMOTE_ORIGIN).href;
+      return new URL(value, base).href;
+    } catch (e) {
+      const clean = value.startsWith("/") ? value : `/${value.replace(/^(\.\.\/|\.\/)+/, "")}`;
+      return `${REMOTE_ORIGIN}${clean}`;
+    }
   };
 
   const swapToRemote = (el, attr) => {
@@ -48,4 +53,37 @@
     },
     true
   );
+
+  // Scroll Restoration Logic
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'auto';
+  }
+
+  window.addEventListener('beforeunload', () => {
+    sessionStorage.setItem('scrollPos_' + window.location.pathname, window.scrollY);
+  });
+
+  window.addEventListener('load', () => {
+    const pos = sessionStorage.getItem('scrollPos_' + window.location.pathname);
+    if (pos) {
+      setTimeout(() => {
+        window.scrollTo(0, parseInt(pos, 10));
+      }, 100);
+    }
+  });
+
+  // Force Full Page Reload for all valid links to bypass broken SPA router
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]:not([href^="#"]):not([href^="javascript:"]):not([href^="mailto:"]):not([href^="tel:"])');
+    if (link && link.href) {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      if (link.target === '_blank') {
+        window.open(link.href, '_blank');
+      } else {
+        window.location.href = link.href;
+      }
+    }
+  }, true);
 })();

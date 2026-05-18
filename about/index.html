@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Company | Jatin Dongre / CuberTech</title>
+    <title>Company | CuberTech</title>
     <meta name="description"
         content="CuberTech is a high-end digital agency specializing in UI/UX design and full-stack development.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0">
@@ -139,37 +139,27 @@
         }
 
         .cb-tophead {
-            padding: 12rem 0 6rem 0;
+            padding: 20rem 0 10rem 0;
             position: relative;
-            overflow: hidden
-        }
-
-        .cb-tophead-video {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1
-        }
-
-        .cb-tophead-video video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0.6
+            overflow: hidden;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
         }
 
         .cb-tophead-title {
-            font-size: 4.5rem;
+            font-size: 5rem;
             font-weight: 500;
             text-align: center;
-            margin-bottom: 2rem
+            margin-bottom: 2rem;
+            line-height: 1.1;
         }
 
         @media (min-width:768px) {
             .cb-tophead-title {
-                font-size: 9rem
+                font-size: 12rem;
+                text-align: left;
+                width: 80%;
             }
         }
 
@@ -177,35 +167,110 @@
             max-width: 80rem;
             margin: 0 auto;
             text-align: center;
-            font-size: 2rem;
-            line-height: 1.4
+            font-size: 2.4rem;
+            line-height: 1.5;
+            opacity: 0.8;
+        }
+
+        @media (min-width:768px) {
+            .cb-tophead-text {
+                margin: 0;
+                text-align: left;
+            }
         }
 
         .cb-summary {
-            padding: 8rem 0
+            padding: 12rem 0;
         }
 
         .cb-summary-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 4rem
+            gap: 6rem
         }
 
         @media (min-width:768px) {
             .cb-summary-grid {
                 grid-template-columns: 1fr 1fr;
-                align-items: center
+                align-items: center;
+                gap: 12rem;
             }
         }
 
         .cb-summary-figure video {
             width: 100%;
-            border-radius: 2rem
+            border-radius: 2rem;
+            transform: scale(1);
+            transition: transform 0.5s;
+        }
+        
+        .cb-summary-figure:hover video {
+            transform: scale(1.02);
         }
 
         .cb-summary-brief {
             font-size: 2.4rem;
-            line-height: 1.4
+            line-height: 1.5;
+            opacity: 0.8;
+        }
+        
+        .cb-summary-brief h2 {
+            font-size: 4rem;
+            margin-bottom: 3rem;
+            font-weight: 500;
+            color: #000;
+        }
+
+        .cb-team {
+            padding: 12rem 0;
+            background: #000;
+            color: #fff;
+        }
+
+        .cb-team-title {
+            font-size: 4rem;
+            margin-bottom: 6rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .cb-team-grid {
+            display: grid;
+            gap: 4rem;
+        }
+
+        @media (min-width:768px) {
+            .cb-team-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8rem;
+            }
+        }
+
+        .cb-team-member {
+            text-align: center;
+        }
+
+        .cb-team-photo {
+            width: 100%;
+            aspect-ratio: 1;
+            background: #222;
+            border-radius: 50%;
+            margin-bottom: 3rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .cb-team-name {
+            font-size: 2.4rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .cb-team-role {
+            font-size: 1.6rem;
+            opacity: 0.6;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
         }
 
         .cb-footer {
@@ -229,27 +294,182 @@
 </head>
 
 <body>
+    <div class="cb-loader"><div class="cb-loader-backdrop"></div><div class="cb-loader-fill"></div></div>
     <header class="cb-navbar">
-        <div class="cb-navbar-container cb-container">
-            <div class="cb-navbar-grid">
-                <div class="cb-navbar-grid-col"><a class="cb-navbar-logo" href="../index.html">CuberTech</a></div>
-                <div class="cb-navbar-grid-col">
-                    <nav class="cb-navbar-navs"><a class="cb-navbar-nav-toggle" href="../services/">Services</a><a
-                            class="cb-navbar-nav-toggle" href="../projects/">Projects</a><a class="cb-navbar-nav-toggle"
-                            href="../about/">Company</a><a class="cb-navbar-nav-toggle" href="../blog/">Blog</a><a
-                            class="cb-navbar-nav-toggle" href="../contacts/">Contacts</a></nav>
+        <div class="cb-navbar-backdrop"></div>
+        <div class="cb-navbar-fill"></div>
+        <div class="cb-navbar-strip">
+            <div class="cb-navbar-container">
+                <div class="cb-navbar-grid">
+                    <div class="cb-navbar-grid-col -left"><a class="cb-navbar-logo" href="/" aria-label="Home"
+                            style="text-decoration:none; color:inherit; font-weight:bold; font-size:24px;">CuberTech</a><a
+                            class="cb-navbar-logo -clone" href="/" aria-label="Home"
+                            style="text-decoration:none; color:inherit; font-weight:bold; font-size:24px;">CuberTech</a>
+                    </div>
+                    <div class="cb-navbar-grid-col -right">
+                        <nav class="cb-navbar-navs">
+                            <div class="cb-navbar-nav"><a class="cb-navbar-nav-toggle" href="/services/"><span
+                                        class="cb-navbar-nav-title"><span
+                                            data-text="Services">Services</span></span></a></div>
+                            <div class="cb-navbar-nav"><a class="cb-navbar-nav-toggle" href="/projects/"><span
+                                        class="cb-navbar-nav-title"><span
+                                            data-text="Projects">Projects</span></span></a></div>
+                            <div class="cb-navbar-nav"><a class="cb-navbar-nav-toggle" href="/about/"><span
+                                        class="cb-navbar-nav-title"><span data-text="Company">Company</span></span></a>
+                            </div>
+                            <div class="cb-navbar-nav"><a class="cb-navbar-nav-toggle" href="/blog/"><span
+                                        class="cb-navbar-nav-title"><span data-text="Blog">Blog</span></span></a></div>
+                            <div class="cb-navbar-nav"><a class="cb-navbar-nav-toggle" href="/contacts/"><span
+                                        class="cb-navbar-nav-title"><span
+                                            data-text="Contacts">Contacts</span></span></a></div>
+                        </nav>
+                        <div class="cb-navbar-toggle"><button class="cb-btn cb-btn_menu" aria-label="Toggle menu"
+                                aria-controls="navbar-menu" tabindex="0"><span></span><span></span></button></div>
+                    </div>
                 </div>
             </div>
         </div>
-    </header>
+        <div class="cb-navbar-menu" id="navbar-menu">
+            <div class="cb-navbar-menu-top">
+                <div class="cb-navbar-menu-caption">
+                    <h3>Menu</h3>
+                </div>
+                <div class="cb-navbar-menu-navs">
+                    <div class="cb-navbar-menu-nav"><a class="cb-btn cb-btn_nav" href="/services/"><span
+                                class="cb-btn_nav-title"><span data-text="Services">Services</span></span></a></div>
+                    <div class="cb-navbar-menu-nav"><a class="cb-btn cb-btn_nav" href="/projects/"><span
+                                class="cb-btn_nav-title"><span data-text="Projects">Projects</span></span></a></div>
+                    <div class="cb-navbar-menu-nav"><a class="cb-btn cb-btn_nav" href="/about/"><span
+                                class="cb-btn_nav-title"><span data-text="Company">Company</span></span></a></div>
+                    <div class="cb-navbar-menu-nav"><a class="cb-btn cb-btn_nav" href="/blog/"><span
+                                class="cb-btn_nav-title"><span data-text="Blog">Blog</span></span></a></div>
+                    <div class="cb-navbar-menu-nav"><a class="cb-btn cb-btn_nav" href="/contacts/"><span
+                                class="cb-btn_nav-title"><span data-text="Contacts">Contacts</span></span></a></div>
+                </div>
+            </div>
+            <div class="cb-navbar-menu-bottom">
+                <div class="cb-navbar-menu-caption -rb">
+                    <h3>Get in touch</h3>
+                </div>
+                <div class="cb-navbar-menu-links" data-btn-links>
+                    <div class="cb-navbar-menu-link"><a class="cb-btn cb-btn_link -underline"
+                            href="#">contact@cubertech.com</a></div>
+                    <div class="cb-navbar-menu-link"><a class="cb-btn cb-btn_link" href="#">Our
+                            workflow</a></div>
+                </div>
+            </div>
+        </div>
+    </header><a class="cb-intouch" href="/contacts/" data-cursor="-inverse" aria-label="Get in touch" tabindex="-1">
+        <div class="cb-intouch-outline"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 150 150">
+                <g fill="currentColor" font-size="10.31" letter-spacing="0em"><text xml:space="preserve"
+                        style="white-space:pre" transform="matrix(-0.991883 -0.127154 0.126233 -0.992001 69.4043 150)">
+                        <tspan x="0" y="9.51">c</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(-0.957892 -0.28713 0.28519 -0.958471 58.0293 148.248)">
+                        <tspan x="0" y="9.51">o</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(-0.896427 -0.443191 0.440566 -0.89772 45.7773 143.867)">
+                        <tspan x="0" y="9.51">n</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(-0.824702 -0.565568 0.562728 -0.826642 35.2754 138.61)">
+                        <tspan x="0" y="9.51">t</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(-0.733564 -0.679621 0.676917 -0.73606 27.4004 133.354)">
+                        <tspan x="0" y="9.51">a</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(-0.613449 -0.789734 0.787533 -0.616273 18.6504 123.716)">
+                        <tspan x="0" y="9.51">c</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(-0.49965 -0.866227 0.864623 -0.502421 11.6484 114.954)">
+                        <tspan x="0" y="9.51">t</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(-0.192236 -0.981349 0.981079 -0.193607 2.02344 92.1758)">
+                        <tspan x="0" y="9.51">-</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(0.152541 -0.988297 0.988126 0.153645 0.273438 66.7676)">
+                        <tspan x="0" y="9.51">c</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(0.310564 -0.950553 0.949871 0.312641 2.89844 55.3779)">
+                        <tspan x="0" y="9.51">o</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(0.46429 -0.885683 0.884266 0.466983 7.27344 43.9883)">
+                        <tspan x="0" y="9.51">n</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(0.584538 -0.811366 0.809312 0.587379 13.3984 33.4746)">
+                        <tspan x="0" y="9.51">t</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(0.696295 -0.717756 0.715182 0.698939 18.6504 25.5889)">
+                        <tspan x="0" y="9.51">a</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(0.803698 -0.595038 0.592199 0.805792 28.2754 16.8281)">
+                        <tspan x="0" y="9.51">c</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(0.877734 -0.479148 0.476425 0.879215 37.0273 10.6943)">
+                        <tspan x="0" y="9.51">t</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(0.985907 -0.167293 0.166096 0.98611 59.7793 1.93262)">
+                        <tspan x="0" y="9.51">-</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(0.983662 0.180024 -0.178742 0.983896 85.1562 1.05664)">
+                        <tspan x="0" y="9.51">c</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(0.941173 0.337925 -0.335721 0.941962 96.5332 2.80957)">
+                        <tspan x="0" y="9.51">o</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(0.871477 0.490437 -0.48769 0.873017 108.783 8.06641)">
+                        <tspan x="0" y="9.51">n</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(0.793348 0.608768 -0.605938 0.795512 118.41 14.1992)">
+                        <tspan x="0" y="9.51">t</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(0.696295 0.717756 -0.715182 0.698939 125.41 20.332)">
+                        <tspan x="0" y="9.51">a</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(0.570533 0.821274 -0.819293 0.573375 134.162 29.0938)">
+                        <tspan x="0" y="9.51">c</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(0.452867 0.891578 -0.890221 0.455528 140.287 38.7305)">
+                        <tspan x="0" y="9.51">t</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(0.139841 0.990174 -0.99003 0.140857 149.039 61.5107)">
+                        <tspan x="0" y="9.51">-</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(-0.204819 0.9788 -0.978495 -0.206273 149.039 86.918)">
+                        <tspan x="0" y="9.51">c</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(-0.360644 0.932704 -0.931803 -0.362965 146.412 98.3076)">
+                        <tspan x="0" y="9.51">o</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(-0.510748 0.85973 -0.858067 -0.513537 141.162 110.574)">
+                        <tspan x="0" y="9.51">n</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(-0.626912 0.77909 -0.776823 -0.62972 135.037 120.212)">
+                        <tspan x="0" y="9.51">t</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(-0.733564 0.679621 -0.676917 -0.73606 128.91 127.22)">
+                        <tspan x="0" y="9.51">a</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(-0.834308 0.551299 -0.548467 -0.836172 119.285 135.981)">
+                        <tspan x="0" y="9.51">c</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(-0.902075 0.43158 -0.428991 -0.903309 109.658 142.115)">
+                        <tspan x="0" y="9.51">t</tspan>
+                    </text><text xml:space="preserve" style="white-space:pre"
+                        transform="matrix(-0.993444 0.114319 -0.113489 -0.993539 86.0312 149.124)">
+                        <tspan x="0" y="9.51">-</tspan>
+                    </text></g>
+            </svg></div>
+        <div class="cb-intouch-video"><video style="display: block !important;" preload="auto" autoplay playsinline loop
+                muted>
+                <source src="assets/showreel/2 (1).mp4" type="video/mp4">
+            </video></div>
+    </a>
     <main id="view-main">
-        <section class="cb-tophead">
-            <div class="cb-tophead-video"><video preload="auto" autoplay playsinline loop muted>
-                    <source src="../assets/showreel/2.mp4" type="video/mp4">
-                </video></div>
-            <div class="cb-container">
+        <section class="cb-tophead" style="position: relative;">
+            <div id="three-bg-container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0.3;"></div>
+            <div class="cb-container" style="position: relative; z-index: 1;">
                 <div class="cb-tophead-title">
-                    <h1>We are CuberTech</h1>
+                    <h1>We are<br>CuberTech</h1>
                 </div>
                 <div class="cb-tophead-text">
                     <p>A boutique digital studio dedicated to pushing the boundaries of web interaction and design
@@ -257,43 +477,75 @@
                 </div>
             </div>
         </section>
+
         <section class="cb-summary">
             <div class="cb-container">
                 <div class="cb-summary-grid">
                     <div class="cb-summary-grid-col">
                         <div class="cb-summary-figure"><video preload="auto" autoplay playsinline loop muted>
-                                <source src="../assets/showreel/short.mp4" type="video/mp4">
+                                <source src="/assets/showreel/short.mp4" type="video/mp4">
                             </video></div>
                     </div>
                     <div class="cb-summary-grid-col">
                         <div class="cb-summary-brief">
                             <h2>Our Philosophy</h2>
-                            <p>We don't just build websites; we create digital experiences. Every pixel, every
+                            <p style="margin-bottom: 2rem;">We don't just build websites; we create digital experiences. Every pixel, every
                                 animation, and every line of code is meticulously crafted to leave a lasting impression.
                             </p>
-                            <p>Founded by Jatin Dongre, CuberTech is a testament to the power of clean design and
-                                seamless performance.</p>
+                            <p>Founded by passionate innovators, CuberTech is a testament to the power of clean design and
+                                seamless performance. We thrive at the intersection of creativity and technology.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
+
+        <section class="cb-team">
+            <div class="cb-container">
+                <h2 class="cb-team-title">Our Leaders</h2>
+                <div class="cb-team-grid">
+                    <div class="cb-team-member">
+                        <div class="cb-team-photo"></div>
+                        <div class="cb-team-name">Alex Rivera</div>
+                        <div class="cb-team-role">Design Director</div>
+                    </div>
+                    <div class="cb-team-member">
+                        <div class="cb-team-photo"></div>
+                        <div class="cb-team-name">Sam Chen</div>
+                        <div class="cb-team-role">Technical Lead</div>
+                    </div>
+                    <div class="cb-team-member">
+                        <div class="cb-team-photo"></div>
+                        <div class="cb-team-name">Jordan Lee</div>
+                        <div class="cb-team-role">Creative Strategist</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <footer class="cb-footer">
             <div class="cb-container">
                 <div class="cb-footer-grid">
                     <div>
-                        <h3>Get in Touch</h3>
-                        <p>jatindongre@example.com</p>
+                        <h3 style="font-size: 3rem; margin-bottom: 1rem; font-weight: 400;">Get in Touch</h3>
+                        <p style="font-size: 1.8rem; opacity: 0.6;">contact@cubertech.com</p>
                     </div>
                     <div>
-                        <h3>Office</h3>
-                        <p>Based in India<br>Available Worldwide</p>
+                        <h3 style="font-size: 3rem; margin-bottom: 1rem; font-weight: 400;">Office</h3>
+                        <p style="font-size: 1.8rem; opacity: 0.6;">Based in India<br>Available Worldwide</p>
                     </div>
                 </div>
             </div>
         </footer>
     </main>
-    <script src="../assets/js/bundle.js" async></script>
-<script src="/assets/js/asset-fallback.js"></script></body>
+    <script src="/assets/js/bundle.js" async></script>
+    <script src="/assets/js/asset-fallback.js"></script>
+    <script src="/assets/js/three-bg.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initThreeJsBg('three-bg-container');
+        });
+    </script>
+</body>
 
 </html>

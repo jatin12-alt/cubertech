@@ -3,5 +3,7 @@
   "framework": null,
   "installCommand": "echo skipped",
   "buildCommand": "echo skipped",
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "cleanUrls": true,
+  "trailingSlash": false
 }

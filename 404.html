@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>404 - Page Not Found | CuberTech</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <style>
+        @charset "UTF-8";
+
+        @font-face {
+            font-family: "Suisse Intl";
+            src: url(/assets/fonts/suisseintl/suisseintl-light.woff2) format("woff2"), url(/assets/fonts/suisseintl/suisseintl-light.woff2) format("woff");
+            font-weight: 300;
+            font-style: normal;
+            font-display: swap
+        }
+
+        @font-face {
+            font-family: "Suisse Intl";
+            src: url(/assets/fonts/suisseintl/suisseintl-regular.woff2) format("woff2"), url(/assets/fonts/suisseintl/suisseintl-regular.woff2) format("woff");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap
+        }
+
+        @font-face {
+            font-family: "Suisse Intl";
+            src: url(/assets/fonts/suisseintl/suisseintl-medium.woff2) format("woff2"), url(/assets/fonts/suisseintl/suisseintl-medium.woff2) format("woff");
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap
+        }
+
+        html {
+            scrollbar-width: thin;
+            font-family: "Suisse Intl", sans-serif;
+            font-size: 2.6666666667vw;
+            line-height: 1.15;
+            text-align: left;
+            -webkit-text-size-adjust: 100%;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale
+        }
+
+        @media (min-width:768px) {
+            html {
+                font-size: .625vw
+            }
+        }
+
+        @media (min-width:1600px) {
+            html {
+                font-size: 10px
+            }
+        }
+
+        body {
+            margin: 0;
+            color: #fff;
+            background: #000;
+            -webkit-tap-highlight-color: transparent;
+            font-size: 1.4rem;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .cb-container {
+            padding: 0 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .cb-404-title {
+            font-size: 15rem;
+            font-weight: 500;
+            line-height: 1;
+            margin-bottom: 2rem;
+        }
+
+        @media (min-width:768px) {
+            .cb-404-title {
+                font-size: 30rem;
+            }
+        }
+
+        .cb-404-text {
+            font-size: 2.4rem;
+            margin-bottom: 4rem;
+            opacity: 0.8;
+        }
+
+        .cb-404-btn {
+            display: inline-block;
+            background: #fff;
+            color: #000;
+            text-decoration: none;
+            padding: 2rem 4rem;
+            border-radius: 4rem;
+            font-size: 2rem;
+            font-weight: 500;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .cb-404-btn:hover {
+            transform: scale(1.05);
+            background: #ddd;
+        }
+
+        #three-bg-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="three-bg-container"></div>
+    <div class="cb-container">
+        <h1 class="cb-404-title">404</h1>
+        <p class="cb-404-text">The page you're looking for doesn't exist.</p>
+        <a href="/" class="cb-404-btn">Go back to home</a>
+    </div>
+    
+    <script src="/assets/js/three-bg.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initThreeJsBg('three-bg-container');
+        });
+    </script>
+</body>
+
+</html>
